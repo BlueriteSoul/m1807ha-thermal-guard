@@ -1,0 +1,14 @@
+[Unit]
+Description=M1807HA 4-stage thermal controller & DDR5 watchdog
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/m1807ha-thermal-guard
+Restart=on-failure
+RestartSec=3
+OOMScoreAdjust=-500
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
